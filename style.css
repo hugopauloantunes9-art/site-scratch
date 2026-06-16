@@ -1,0 +1,621 @@
+/* =====================================================
+   INFOTEC SCRATCH - ULTIMATE EDITION
+   Tema: Scratch + Games + Tecnologia
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+:root{
+    --scratch-orange:#ff8c1a;
+    --scratch-blue:#4d97ff;
+    --scratch-yellow:#ffd500;
+
+    --orange-dark:#ff7300;
+    --blue-dark:#2979ff;
+
+    --dark:#1f2937;
+    --light:#f8fbff;
+    --white:#ffffff;
+}
+
+/* =====================================================
+   RESET
+   ===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Fredoka',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--light);
+    color:var(--dark);
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* =====================================================
+   BACKGROUND GAMER
+   ===================================================== */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at 20% 20%, rgba(255,140,26,.15), transparent 300px),
+    radial-gradient(circle at 80% 30%, rgba(77,151,255,.15), transparent 300px),
+    radial-gradient(circle at 50% 80%, rgba(255,213,0,.15), transparent 300px);
+
+    pointer-events:none;
+    z-index:-2;
+}
+
+body::after{
+    content:"🎮  🕹️  ⭐  🚀  💻";
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    font-size:90px;
+    opacity:.03;
+
+    animation:floatingIcons 30s linear infinite;
+
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* =====================================================
+   ANIMAÇÕES
+   ===================================================== */
+
+@keyframes floatingIcons{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+@keyframes gradientMove{
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-18px);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes logoGlow{
+    0%,100%{
+        text-shadow:0 0 10px rgba(255,255,255,.3);
+    }
+
+    50%{
+        text-shadow:
+        0 0 20px #fff,
+        0 0 40px var(--scratch-yellow),
+        0 0 60px var(--scratch-orange);
+    }
+}
+
+@keyframes pulseButton{
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.05);
+    }
+}
+
+@keyframes shine{
+    from{
+        left:-150%;
+    }
+
+    to{
+        left:150%;
+    }
+}
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 8%;
+
+    background:rgba(255,140,26,.95);
+    backdrop-filter:blur(10px);
+
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+header h1{
+    color:white;
+    font-size:2.3rem;
+    font-weight:700;
+
+    cursor:pointer;
+
+    animation:logoGlow 4s infinite;
+    transition:.3s;
+}
+
+header h1:hover{
+    transform:scale(1.1) rotate(-4deg);
+}
+
+nav{
+    display:flex;
+    gap:35px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    position:relative;
+    transition:.3s;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+
+    width:0%;
+    height:3px;
+
+    background:white;
+    transition:.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+nav a:hover{
+    transform:translateY(-3px);
+}
+
+/* =====================================================
+   HERO GUITAR
+   ===================================================== */
+
+.guitar{
+    min-height:90vh;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+
+    gap:60px;
+
+    padding:100px 8%;
+
+    background:
+    linear-gradient(
+        -45deg,
+        var(--scratch-blue),
+        #74b6ff,
+        var(--scratch-orange),
+        var(--scratch-yellow)
+    );
+
+    background-size:400% 400%;
+    animation:gradientMove 15s ease infinite;
+}
+
+.todo{
+    background:white;
+
+    padding:45px;
+
+    border-radius:30px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.12);
+
+    animation:fadeUp 1s ease;
+}
+
+.todo h1{
+    font-size:4rem;
+    color:var(--scratch-orange);
+    margin-bottom:20px;
+}
+
+.todo p{
+    line-height:1.9;
+}
+
+.hero{
+    width:100%;
+    border-radius:30px;
+
+    animation:float 5s ease-in-out infinite;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.25);
+}
+
+/* =====================================================
+   BOTÃO PRINCIPAL LENDÁRIO
+   ===================================================== */
+
+.card-btn2{
+    position:relative;
+    overflow:hidden;
+
+    margin-top:30px;
+
+    padding:22px 70px;
+
+    border:none;
+    border-radius:60px;
+
+    font-size:1.4rem;
+    font-weight:700;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        45deg,
+        var(--scratch-orange),
+        var(--scratch-yellow),
+        var(--scratch-orange)
+    );
+
+    background-size:300%;
+
+    animation:
+    pulseButton 2s infinite,
+    gradientMove 4s infinite;
+
+    box-shadow:
+    0 0 20px rgba(255,140,26,.5),
+    0 0 50px rgba(255,140,26,.3);
+}
+
+.card-btn2::before{
+    content:"";
+
+    position:absolute;
+    top:0;
+    left:-150%;
+
+    width:80px;
+    height:100%;
+
+    background:rgba(255,255,255,.5);
+
+    transform:skewX(-20deg);
+}
+
+.card-btn2:hover::before{
+    animation:shine .8s ease;
+}
+
+.card-btn2:hover{
+    transform:scale(1.08);
+}
+
+/* =====================================================
+   SOBRE
+   ===================================================== */
+
+.sec1{
+    text-align:center;
+    padding:100px 20px;
+}
+
+.sec1 h1{
+    color:var(--scratch-blue);
+    font-size:4rem;
+    margin-bottom:15px;
+}
+
+.sec1 p{
+    font-size:1.2rem;
+    color:#666;
+}
+
+/* =====================================================
+   GRID DOS JOGOS
+   ===================================================== */
+
+.sec2{
+    padding:50px 8% 100px;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+}
+
+/* =====================================================
+   CARDS ULTRA
+   ===================================================== */
+
+.card{
+    position:relative;
+
+    background:white;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    transition:.4s;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+
+    animation:fadeUp .8s ease;
+}
+
+.card::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.5),
+        transparent
+    );
+
+    transform:translateX(-120%);
+    transition:.8s;
+}
+
+.card::after{
+    content:"SCRATCH";
+
+    position:absolute;
+    top:15px;
+    right:15px;
+
+    background:var(--scratch-yellow);
+
+    color:var(--dark);
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:.75rem;
+    font-weight:700;
+}
+
+.card:hover::before{
+    transform:translateX(120%);
+}
+
+.card:hover{
+    transform:
+    translateY(-15px)
+    rotate(1deg);
+
+    box-shadow:
+    0 25px 40px rgba(0,0,0,.18);
+}
+
+.card-img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+
+    transition:.4s;
+}
+
+.card:hover .card-img{
+    transform:scale(1.08);
+}
+
+.card-box{
+    padding:20px;
+}
+
+.card-title{
+    min-height:60px;
+    font-size:1.2rem;
+}
+
+/* =====================================================
+   BOTÕES DOS JOGOS
+   ===================================================== */
+
+.card-btn{
+    width:calc(100% - 40px);
+
+    margin:0 20px 20px;
+
+    border:none;
+
+    border-radius:50px;
+
+    padding:14px;
+
+    background:var(--scratch-blue);
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.card-btn:hover{
+    background:var(--blue-dark);
+
+    transform:scale(1.05);
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+footer{
+    background:var(--scratch-blue);
+
+    color:white;
+
+    padding:60px 8%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:30px;
+}
+
+.txtf{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.siteetec{
+    color:var(--scratch-yellow);
+    text-decoration:none;
+    font-weight:700;
+}
+
+.siteetec:hover{
+    text-decoration:underline;
+}
+
+#redes{
+    display:flex;
+    gap:20px;
+}
+
+.social{
+    font-size:2rem;
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.social:hover{
+    color:var(--scratch-yellow);
+
+    transform:
+    translateY(-5px)
+    scale(1.2);
+}
+
+.centerS{
+    width:100%;
+    max-width:260px;
+}
+
+/* =====================================================
+   RESPONSIVO
+   ===================================================== */
+
+@media(max-width:900px){
+
+    .guitar{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .todo h1{
+        font-size:3rem;
+    }
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    footer{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    #redes{
+        justify-content:center;
+    }
+}
+
+@media(max-width:600px){
+
+    .todo h1{
+        font-size:2.4rem;
+    }
+
+    .sec1 h1{
+        font-size:2.8rem;
+    }
+
+    .card-btn2{
+        width:100%;
+        padding:18px;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+}
